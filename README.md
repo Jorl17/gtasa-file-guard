@@ -1,6 +1,6 @@
 # File Guard
 
-Prevents a crash that happens when the game cannot open one of its files for a moment, for example because another program is using it. We try to open the file again instead of letting the game crash.
+No more crash when a file of the game cannot be opened for a moment, for example because another program is using it. We try to open the file again instead of letting the game crash.
 
 This is one part of [my custom GTA San Andreas mod set](https://github.com/Jorl17/gtasa-mods), the way in which I play the game.
 
@@ -25,7 +25,7 @@ I normally install my whole game with [App Recipes](https://github.com/Jorl17/ap
 
 **The problem.** The game changes to a folder, for example `data`, and then opens the files there by their short names. There is no check whether that worked, so the game crashes when it reads from a file that was not opened. Opening fails when another mod has just changed the current folder, or when another program has the file open for itself.
 
-**The fix.** When a file could not be opened for reading although it exists, we open it with its full path. We try up to 25 times, with 20 milliseconds between the tries. The log has the reason for each failure, up to 40 lines.
+**The fix.** When a file could not be opened for reading although it exists, we open it with the full path. We try up to 25 times, with 20 milliseconds between the tries. In the log, you find the reason for each failure, up to 40 lines.
 
 We do nothing for files that do not exist, because the game opens some files only to see whether they are there.
 
